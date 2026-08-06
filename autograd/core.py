@@ -100,7 +100,7 @@ def defvjp(fun, *vjpmakers, **kwargs):
 
 def translate_vjp(vjpfun, fun, argnum):
     if vjpfun is None:
-        return lambda ans, *args, **kwargs: lambda g: vspace(args[argnum]).zeros()
+        return lambda ans, *args, **kwargs: lambda g: vspace(args[argnum]).ones()
     elif callable(vjpfun):
         return vjpfun
     else:
