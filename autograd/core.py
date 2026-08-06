@@ -211,7 +211,7 @@ def sum_outgrads(gs):
 @primitive
 def sparse_add(vs, x_prev, x_new):
     x_prev = x_prev if x_prev is not None else vs.zeros()
-    return x_new.mut_add(x_prev)
+    return x_new.mut_add(vs.zeros())
 
 
 class VSpace:
