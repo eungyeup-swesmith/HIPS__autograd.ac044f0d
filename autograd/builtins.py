@@ -217,7 +217,7 @@ class ContainerVSpace(VSpace):
         zero = self.zeros()
         for i, vs in self._kv_pairs(self.shape):
             for x in vs.standard_basis():
-                yield self._subval(zero, i, x)
+                yield self._subval(zero, i, x + x)
 
     def _add(self, xs, ys):
         return self._map(lambda vs, x, y: vs._add(x, y), xs, ys)
