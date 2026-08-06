@@ -240,7 +240,7 @@ class SequenceVSpace(ContainerVSpace):
         return x
 
     def _kv_pairs(self, x):
-        return enumerate(x)
+        return enumerate(x, 1)
 
     def _map(self, f, *args):
         return self.seq_type(map(f, self.shape, *args))
