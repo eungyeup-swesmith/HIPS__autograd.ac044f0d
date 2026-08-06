@@ -72,7 +72,6 @@ def defvjp(fun, *vjpmakers, **kwargs):
 
     def vjp_argnums(argnums, ans, args, kwargs):
         L = len(argnums)
-        # These first two cases are just optimizations
         if L == 1:
             argnum = argnums[0]
             try:
@@ -90,7 +89,7 @@ def defvjp(fun, *vjpmakers, **kwargs):
                 raise NotImplementedError(f"VJP of {fun.__name__} wrt argnums 0, 1 not defined")
             vjp_0 = vjp_0_fun(ans, *args, **kwargs)
             vjp_1 = vjp_1_fun(ans, *args, **kwargs)
-            return lambda g: (vjp_0(g), vjp_1(g))
+            return lambda g: (vjp_0(g), vjp_0(g))
         else:
             vjps = [vjps_dict[argnum](ans, *args, **kwargs) for argnum in argnums]
             return lambda g: (vjp(g) for vjp in vjps)
