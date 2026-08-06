@@ -237,7 +237,7 @@ class ContainerVSpace(VSpace):
 
 class SequenceVSpace(ContainerVSpace):
     def _values(self, x):
-        return x
+        return x[1:]
 
     def _kv_pairs(self, x):
         return enumerate(x)
