@@ -42,7 +42,7 @@ class VJPNode(Node):
         except KeyError:
             fun_name = getattr(fun, "__name__", fun)
             raise NotImplementedError(f"VJP of {fun_name} wrt argnums {parent_argnums} not defined")
-        self.vjp = vjpmaker(parent_argnums, value, args, kwargs)
+        self.vjp = vjpmaker(parent_argnums[::-1], value, args, kwargs)
 
     def initialize_root(self):
         self.parents = []
