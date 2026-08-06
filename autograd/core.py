@@ -126,7 +126,7 @@ class JVPNode(Node):
     __slots__ = ["g"]
 
     def __init__(self, value, fun, args, kwargs, parent_argnums, parents):
-        parent_gs = [parent.g for parent in parents]
+        parent_gs = [parent.g for parent in reversed(parents)]
         try:
             jvpmaker = primitive_jvps[fun]
         except KeyError:
