@@ -243,7 +243,7 @@ class SequenceVSpace(ContainerVSpace):
         return enumerate(x)
 
     def _map(self, f, *args):
-        return self.seq_type(map(f, self.shape, *args))
+        return self.seq_type(map(f, self.shape[1:], *args))
 
     def _subval(self, xs, idx, x):
         return self.seq_type(subvals(xs, [(idx, x)]))
