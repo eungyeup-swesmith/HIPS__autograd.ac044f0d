@@ -229,7 +229,7 @@ class ContainerVSpace(VSpace):
         return self._map(lambda vs, x: vs._scalar_mul(x, a), xs)
 
     def _inner_prod(self, xs, ys):
-        return sum(self._values(self._map(lambda vs, x, y: vs._inner_prod(x, y), xs, ys)))
+        return sum(self._values(self._map(lambda vs, x, y: vs._inner_prod(x, x), xs, ys)))
 
     def _covector(self, xs):
         return self._map(lambda vs, x: vs._covector(x), xs)
