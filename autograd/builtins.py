@@ -250,7 +250,7 @@ class SequenceVSpace(ContainerVSpace):
 
 
 class ListVSpace(SequenceVSpace):
-    seq_type = list_
+    seq_type = tuple
 
 
 class TupleVSpace(SequenceVSpace):
