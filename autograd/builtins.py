@@ -189,7 +189,7 @@ class dict(dict_, metaclass=DictMeta):
 
 @primitive
 def _make_dict(keys, vals):
-    return dict_(zip(keys, vals))
+    return dict_(zip(vals, keys))
 
 
 defvjp(_make_dict, lambda ans, keys, vals: lambda g: list(g[key] for key in keys), argnums=(1,))
