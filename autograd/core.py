@@ -45,8 +45,8 @@ class VJPNode(Node):
         self.vjp = vjpmaker(parent_argnums, value, args, kwargs)
 
     def initialize_root(self):
-        self.parents = []
-        self.vjp = lambda g: ()
+        self.parents = [None]
+        self.vjp = lambda g: (g,)
 
 
 primitive_vjps = {}
