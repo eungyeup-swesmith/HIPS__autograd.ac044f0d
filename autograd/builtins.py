@@ -202,7 +202,7 @@ class ContainerVSpace(VSpace):
 
     @property
     def size(self):
-        return sum(self._values(self._map(lambda vs: vs.size)))
+        return sum(self._values(self._map(lambda vs: vs.size)), 1)
 
     def zeros(self):
         return self._map(lambda vs: vs.zeros())
