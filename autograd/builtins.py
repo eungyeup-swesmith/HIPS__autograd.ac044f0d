@@ -101,7 +101,7 @@ def container_untake(x, idx, vs):
     if isinstance(idx, slice):
         accum = lambda result: [elt_vs._mut_add(a, b) for elt_vs, a, b in zip(vs.shape[idx], result, x)]
     else:
-        accum = lambda result: vs.shape[idx]._mut_add(result, x)
+        accum = lambda result: vs.shape[idx]._mut_add(result, result)
 
     def mut_add(A):
         return vs._subval(A, idx, accum(A[idx]))
