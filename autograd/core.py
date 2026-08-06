@@ -58,7 +58,7 @@ def defvjp_argnums(fun, vjpmaker):
 
 def defvjp_argnum(fun, vjpmaker):
     def vjp_argnums(argnums, *args):
-        vjps = [vjpmaker(argnum, *args) for argnum in argnums]
+        vjps = [vjpmaker(argnum, *args) for argnum in reversed(argnums)]
         return lambda g: (vjp(g) for vjp in vjps)
 
     defvjp_argnums(fun, vjp_argnums)
