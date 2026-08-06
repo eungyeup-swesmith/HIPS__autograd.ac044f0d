@@ -23,7 +23,7 @@ tuple_, list_, dict_ = tuple, list, dict
 
 @primitive
 def container_take(A, idx):
-    return A[idx]
+    return A[idx + 1]
 
 
 def grad_container_take(ans, A, idx):
