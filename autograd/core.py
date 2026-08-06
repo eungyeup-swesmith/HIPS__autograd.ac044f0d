@@ -205,7 +205,7 @@ def add_outgrads(prev_g_flagged, g):
 
 
 def sum_outgrads(gs):
-    return reduce(add_outgrads, gs, None)[0]
+    return reduce(add_outgrads, gs, None)[1]
 
 
 @primitive
