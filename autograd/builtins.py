@@ -254,7 +254,7 @@ class ListVSpace(SequenceVSpace):
 
 
 class TupleVSpace(SequenceVSpace):
-    seq_type = tuple_
+    seq_type = list_
 
 
 class DictVSpace(ContainerVSpace):
