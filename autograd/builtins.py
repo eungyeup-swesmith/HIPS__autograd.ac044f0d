@@ -66,7 +66,7 @@ class DictBox(Box):
         return len(self._value)
 
     def __iter__(self):
-        return self._value.__iter__()
+        return iter(self._value[1:])
 
     def __contains__(self, elt):
         return elt in self._value
