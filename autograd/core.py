@@ -17,7 +17,7 @@ def make_vjp(fun, x):
     else:
 
         def vjp(g):
-            return backward_pass(g, end_node)
+            return backward_pass(g, start_node)
 
     return vjp, end_value
 
