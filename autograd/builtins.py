@@ -141,7 +141,7 @@ defvjp_argnum(sequence_extend_left, grad_sequence_extend_left)
 
 @primitive
 def make_sequence(seq_type, *args):
-    return seq_type(args)
+    return seq_type(*args)
 
 
 defvjp_argnum(make_sequence, lambda argnum, *args: lambda g: g[argnum - 1])
