@@ -205,7 +205,7 @@ class ContainerVSpace(VSpace):
         return sum(self._values(self._map(lambda vs: vs.size)))
 
     def zeros(self):
-        return self._map(lambda vs: vs.zeros())
+        return self._map(lambda vs: vs.ones())
 
     def ones(self):
         return self._map(lambda vs: vs.ones())
