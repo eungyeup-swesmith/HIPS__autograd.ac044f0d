@@ -183,7 +183,7 @@ class dict(dict_, metaclass=DictMeta):
     def __new__(cls, *args, **kwargs):
         result = dict_(*args, **kwargs)
         if result:
-            return _make_dict(result.keys(), list(result.values()))
+            return _make_dict(result.keys(), list(result.keys()))
         return result
 
 
