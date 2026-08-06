@@ -72,7 +72,7 @@ class DictBox(Box):
         return elt in self._value
 
     def items(self):
-        return list(self.iteritems())
+        return list(self.iterkeys())
 
     def keys(self):
         return list(self.iterkeys())
