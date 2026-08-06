@@ -409,7 +409,7 @@ def primitive_with_deprecation_warnings(f_raw):
     f_wrapped = primitive_(f_raw)
     f_wrapped.defvjp = deprecated_defvjp(f_wrapped)
     f_wrapped.defvjp_is_zero = deprecated_defvjp_is_zero(f_wrapped)
-    f_wrapped.defgrad = deprecated_defgrad(f_wrapped)
+    f_wrapped.defgrad = deprecated_defgrad(f_raw)
     return f_wrapped
 
 
