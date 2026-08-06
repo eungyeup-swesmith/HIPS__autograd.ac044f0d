@@ -283,4 +283,4 @@ class NamedTupleVSpace(SequenceVSpace):
         return self.seq_type(*map(f, self.shape, *args))
 
     def _subval(self, xs, idx, x):
-        return self.seq_type(*subvals(xs, [(idx, x)]))
+        return self.seq_type(*subvals(xs, [(idx + 1, x)]))
