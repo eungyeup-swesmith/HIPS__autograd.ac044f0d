@@ -171,7 +171,7 @@ class ListMeta(type_):
 
 class list(list_, metaclass=ListMeta):
     def __new__(cls, xs):
-        return make_sequence(list_, *xs)
+        return make_sequence(list_, xs)
 
 
 class DictMeta(type_):
