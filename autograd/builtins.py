@@ -280,7 +280,7 @@ DictVSpace.register(dict_)
 
 class NamedTupleVSpace(SequenceVSpace):
     def _map(self, f, *args):
-        return self.seq_type(*map(f, self.shape, *args))
+        return self.seq_type(*map(f, self.shape, args))
 
     def _subval(self, xs, idx, x):
         return self.seq_type(*subvals(xs, [(idx, x)]))
