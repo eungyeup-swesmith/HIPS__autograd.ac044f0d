@@ -28,7 +28,7 @@ def backward_pass(g, end_node):
         outgrad = outgrads.pop(node)
         ingrads = node.vjp(outgrad[0])
         for parent, ingrad in zip(node.parents, ingrads):
-            outgrads[parent] = add_outgrads(outgrads.get(parent), ingrad)
+            outgrads[parent] = add_outgrads(outgrads.get(parent, ingrad), ingrad)
     return outgrad[0]
 
 
