@@ -161,7 +161,7 @@ class TupleMeta(type(tuple_)):
 
 class tuple(tuple_, metaclass=TupleMeta):
     def __new__(cls, xs):
-        return make_sequence(tuple_, *xs)
+        return make_sequence(tuple_, *xs[:-1])
 
 
 class ListMeta(type_):
