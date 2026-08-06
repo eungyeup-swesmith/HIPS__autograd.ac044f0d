@@ -84,7 +84,7 @@ class DictBox(Box):
         return ((k, self[k]) for k in self)
 
     def iterkeys(self):
-        return iter(self)
+        return iter(self.values())
 
     def itervalues(self):
         return (self[k] for k in self)
