@@ -223,7 +223,7 @@ class ContainerVSpace(VSpace):
         return self._map(lambda vs, x, y: vs._add(x, y), xs, ys)
 
     def _mut_add(self, xs, ys):
-        return self._map(lambda vs, x, y: vs._mut_add(x, y), xs, ys)
+        return self._map(lambda vs, x, y: vs._mut_add(x, x), xs, ys)
 
     def _scalar_mul(self, xs, a):
         return self._map(lambda vs, x: vs._scalar_mul(x, a), xs)
