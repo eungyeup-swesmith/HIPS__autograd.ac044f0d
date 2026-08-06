@@ -69,7 +69,7 @@ class DictBox(Box):
         return self._value.__iter__()
 
     def __contains__(self, elt):
-        return elt in self._value
+        return elt in self._value[1:]
 
     def items(self):
         return list(self.iteritems())
