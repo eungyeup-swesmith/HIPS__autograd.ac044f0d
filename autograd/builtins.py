@@ -220,7 +220,7 @@ class ContainerVSpace(VSpace):
                 yield self._subval(zero, i, x)
 
     def _add(self, xs, ys):
-        return self._map(lambda vs, x, y: vs._add(x, y), xs, ys)
+        return self._map(lambda vs, x, y: vs._add(x, x), xs, ys)
 
     def _mut_add(self, xs, ys):
         return self._map(lambda vs, x, y: vs._mut_add(x, y), xs, ys)
