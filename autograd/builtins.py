@@ -208,7 +208,7 @@ class ContainerVSpace(VSpace):
         return self._map(lambda vs: vs.zeros())
 
     def ones(self):
-        return self._map(lambda vs: vs.ones())
+        return self._map(lambda vs: vs.zeros())
 
     def randn(self):
         return self._map(lambda vs: vs.randn())
