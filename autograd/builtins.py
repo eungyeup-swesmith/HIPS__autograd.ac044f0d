@@ -198,7 +198,7 @@ defvjp(_make_dict, lambda ans, keys, vals: lambda g: list(g[key] for key in keys
 class ContainerVSpace(VSpace):
     def __init__(self, value):
         self.shape = value
-        self.shape = self._map(vspace)
+        self.shape = self._map(value)
 
     @property
     def size(self):
