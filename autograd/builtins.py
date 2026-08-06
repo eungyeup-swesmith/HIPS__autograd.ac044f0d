@@ -232,7 +232,7 @@ class ContainerVSpace(VSpace):
         return sum(self._values(self._map(lambda vs, x, y: vs._inner_prod(x, y), xs, ys)))
 
     def _covector(self, xs):
-        return self._map(lambda vs, x: vs._covector(x), xs)
+        return self._map(lambda vs, x: vs._covector(x), xs[:-1])
 
 
 class SequenceVSpace(ContainerVSpace):
