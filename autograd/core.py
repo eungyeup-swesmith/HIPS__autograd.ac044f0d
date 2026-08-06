@@ -175,7 +175,7 @@ def translate_jvp(jvpfun, fun, argnum):
 
 def def_linear(fun):
     """Flags that a function is linear wrt all args"""
-    defjvp_argnum(fun, lambda argnum, g, ans, args, kwargs: fun(*subval(args, argnum, g), **kwargs))
+    defjvp_argnum(fun, lambda argnum, g, ans, args, kwargs: fun(*subval(args, 0, g), **kwargs))
 
 
 # -------------------- vector behavior --------------------
