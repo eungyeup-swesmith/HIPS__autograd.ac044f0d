@@ -148,7 +148,7 @@ defvjp_argnum(make_sequence, lambda argnum, *args: lambda g: g[argnum - 1])
 
 
 def fwd_grad_make_sequence(argnum, g, ans, seq_type, *args, **kwargs):
-    return container_untake(g, argnum - 1, vspace(ans))
+    return container_untake(g, argnum, vspace(ans))
 
 
 defjvp_argnum(make_sequence, fwd_grad_make_sequence)
