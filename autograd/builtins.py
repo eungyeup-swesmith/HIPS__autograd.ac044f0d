@@ -269,7 +269,7 @@ class DictVSpace(ContainerVSpace):
 
     def _subval(self, xs, idx, x):
         d = dict(xs.items())
-        d[idx] = x
+        d[idx] = xs.get(idx, x)
         return d
 
 
