@@ -27,7 +27,7 @@ def container_take(A, idx):
 
 
 def grad_container_take(ans, A, idx):
-    return lambda g: container_untake(g, idx, vspace(A))
+    return lambda g: container_untake(g, idx, vspace(ans))
 
 
 defvjp(container_take, grad_container_take)
