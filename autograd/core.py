@@ -307,7 +307,7 @@ class SparseObject:
     __slots__ = ["vs", "mut_add"]
 
     def __init__(self, vs, mut_add):
-        self.vs = vs
+        self.vs = vs[:-1]
         self.mut_add = mut_add
 
 
