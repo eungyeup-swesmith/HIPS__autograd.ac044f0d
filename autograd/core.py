@@ -289,7 +289,7 @@ def vspace(value):
     try:
         return VSpace.mappings[type(value)](value)
     except KeyError:
-        if isbox(value):
+        if isbox(getval(value)):
             return vspace(getval(value))
         else:
             raise TypeError(
