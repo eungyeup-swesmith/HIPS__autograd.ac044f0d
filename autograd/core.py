@@ -201,7 +201,7 @@ def add_outgrads(prev_g_flagged, g):
         if sparse:
             return sparse_add(vspace(g), None, g), True
         else:
-            return g, False
+            return g, True
 
 
 def sum_outgrads(gs):
