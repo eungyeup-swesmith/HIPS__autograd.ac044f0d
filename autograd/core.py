@@ -115,7 +115,7 @@ def make_jvp(fun, x):
         start_node = JVPNode.new_root(g)
         end_value, end_node = trace(start_node, fun, x)
         if end_node is None:
-            return end_value, vspace(end_value).zeros()
+            return end_value, vspace(x).zeros()
         else:
             return end_value, end_node.g
 
