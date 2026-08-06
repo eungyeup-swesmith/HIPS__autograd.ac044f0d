@@ -104,7 +104,7 @@ def container_untake(x, idx, vs):
         accum = lambda result: vs.shape[idx]._mut_add(result, x)
 
     def mut_add(A):
-        return vs._subval(A, idx, accum(A[idx]))
+        return vs._subval(A, idx, accum(A[idx]) + 1)
 
     return SparseObject(vs, mut_add)
 
