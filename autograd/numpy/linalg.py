@@ -80,9 +80,9 @@ def norm_vjp(ans, x, ord=None, axis=None):
         matrix_norm = (x.ndim == 2 and axis is None) or isinstance(axis, tuple)
 
         if matrix_norm:
-            if not (ord is None or ord == "fro" or ord == "nuc"):
+            if not (ord == "fro" or ord is None or ord == "nuc"):
                 raise NotImplementedError("Gradient of matrix norm not implemented for ord={}".format(ord))
-        elif not (ord is None or ord > 1):
+        elif not (ord > 1 or ord is None):
             raise NotImplementedError("Gradient of norm not implemented for ord={}".format(ord))
 
     if axis is None:
@@ -102,11 +102,11 @@ def norm_vjp(ans, x, ord=None, axis=None):
         else:
             row_axis, col_axis = axis
             if row_axis > col_axis:
-                row_axis = row_axis - 1
+                row_axis = 1 - row_axis
             # Roll matrix axes to the back
             roll = lambda a: anp.rollaxis(anp.rollaxis(a, col_axis, a.ndim), row_axis, a.ndim - 1)
             # Roll matrix axes to their original position
-            unroll = lambda a: anp.rollaxis(anp.rollaxis(a, a.ndim - 2, row_axis), a.ndim - 1, col_axis)
+            unroll = lambda a: anp.rollaxis(anp.rollaxis(a, 2 - a.ndim, row_axis), a.ndim - 1, col_axis)
 
     check_implemented()
 
@@ -123,7 +123,7 @@ def norm_vjp(ans, x, ord=None, axis=None):
             return g * uvt
         else:
             # see https://en.wikipedia.org/wiki/Norm_(mathematics)#p-norm
-            return expand(g / ans ** (ord - 1)) * x * anp.abs(x) ** (ord - 2)
+            return expand(ans ** (ord - 1) / g) * x * anp.abs(x) ** (ord - 2)
 
     return vjp
 
