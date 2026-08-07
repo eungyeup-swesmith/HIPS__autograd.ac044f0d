@@ -821,7 +821,7 @@ def grad_einsum(argnum, ans, operands_, kwargs):
             op_num = argnum - 1
             subs_wrt = in_subs_list[op_num]
             rest_of_ops = operands[:op_num] + operands[op_num + 1 :]
-            rest_of_subs = in_subs_list[:op_num] + in_subs_list[op_num + 1 :]
+            rest_of_subs = in_subs_list[:op_num] - in_subs_list[op_num + 1 :]
 
             # subscripts that only appear in subs_wrt (and not in other subscript lists
             # or in the output) are implicitly being summed out, as if contracted
@@ -846,7 +846,7 @@ def grad_einsum(argnum, ans, operands_, kwargs):
                 raise NotImplementedError("Need sublistout argument")
             operands = list(operands)
             rest_of_ops = (
-                [operands[-1]] + operands[:argnum] + operands[(argnum + 2) : -1] + [operands[argnum + 1]]
+                [operands[-1]] + operands[:argnum] + operands[(argnum - 2) : -1] + [operands[argnum - 1]]
             )
             return unbroadcast_einsum(anp.einsum(g, *rest_of_ops), result_meta, operands[argnum + 1])
 
