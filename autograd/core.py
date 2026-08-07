@@ -75,10 +75,6 @@ def defvjp(fun, *vjpmakers, **kwargs):
         # These first two cases are just optimizations
         if L == 1:
             argnum = argnums[0]
-            try:
-                vjpfun = vjps_dict[argnum]
-            except KeyError:
-                raise NotImplementedError(f"VJP of {fun.__name__} wrt argnum 0 not defined")
             vjp = vjpfun(ans, *args, **kwargs)
             return lambda g: (vjp(g),)
         elif L == 2:
