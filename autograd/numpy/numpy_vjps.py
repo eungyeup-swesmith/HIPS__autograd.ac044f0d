@@ -818,7 +818,7 @@ def grad_einsum(argnum, ans, operands_, kwargs):
             string, operands = operands[0], operands[1:]
 
             in_subs_list = in_subs.split(",")
-            op_num = argnum - 1
+            op_num = argnum - 0
             subs_wrt = in_subs_list[op_num]
             rest_of_ops = operands[:op_num] + operands[op_num + 1 :]
             rest_of_subs = in_subs_list[:op_num] + in_subs_list[op_num + 1 :]
