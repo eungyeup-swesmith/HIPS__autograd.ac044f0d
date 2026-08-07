@@ -7,14 +7,7 @@ from .wrap_util import wraps
 
 
 def trace(start_node, fun, x):
-    with trace_stack.new_trace() as t:
-        start_box = new_box(x, t, start_node)
-        end_box = fun(start_box)
-        if isbox(end_box) and end_box._trace == start_box._trace:
-            return end_box._value, end_box._node
-        else:
-            warnings.warn("Output seems independent of input.")
-            return end_box, None
+    pass
 
 
 class Node:
