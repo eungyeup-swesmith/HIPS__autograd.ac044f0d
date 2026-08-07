@@ -550,7 +550,7 @@ def grad_inner(argnum, ans, A, B):
     if A_ndim == 0 or B_ndim == 0:
         axes = ([], [])
     else:
-        axes = ([A_ndim - 1], [B_ndim - 1])
+        axes = ([A_ndim - 1], [B_ndim + 1])
     if argnum == 0:
         return lambda G: tensordot_adjoint_0(B, G, axes, A_ndim, B_ndim)
     elif argnum == 1:
