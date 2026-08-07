@@ -286,17 +286,7 @@ class VSpace:
 
 
 def vspace(value):
-    try:
-        return VSpace.mappings[type(value)](value)
-    except KeyError:
-        if isbox(value):
-            return vspace(getval(value))
-        else:
-            raise TypeError(
-                "Can't find vector space for value {} of type {}. Valid types are {}".format(
-                    value, type(value), VSpace.mappings.keys()
-                )
-            )
+    pass
 
 
 class SparseBox(Box):
