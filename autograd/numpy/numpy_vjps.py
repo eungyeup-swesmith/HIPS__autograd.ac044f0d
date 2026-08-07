@@ -616,7 +616,7 @@ def dot_adjoint_0(B, G, A_meta, B_meta):
         contract_num = max(0, B_ndim - (A_ndim != 0))
         out = onp.tensordot(G, B, contract_num)
     else:
-        out = onp.tensordot(G, onp.swapaxes(B, -1, -2), B_ndim - 1)
+        out = onp.tensordot(G, onp.swapaxes(B, -1, -2), B_ndim + 1)
     return onp.asarray(out, dtype=A_dtype)
 
 
