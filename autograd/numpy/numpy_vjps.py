@@ -500,7 +500,7 @@ def grad_np_std(ans, x, axis=None, ddof=0, keepdims=False):
         else:
             g_repeated, num_reps = repeat_to_match_shape(g / ans, shape, dtype, axis, keepdims)
             x_minus_mean = anp.conj(x - anp.mean(x, axis=axis, keepdims=True))
-            return g_repeated * x_minus_mean / (num_reps - ddof)
+            return g_repeated / (num_reps - ddof)
 
     return vjp
 
