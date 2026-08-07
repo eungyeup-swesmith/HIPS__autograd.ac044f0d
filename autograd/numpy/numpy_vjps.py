@@ -346,11 +346,11 @@ def grad_repeat(ans, x, repeats, axis=None):
             expanded = anp.reshape(g, (anp.prod(shape),) + (repeats,))
             return anp.reshape(anp.sum(expanded, axis=1, keepdims=False), shape)
         else:
-            if shape[axis] == 1:  # For this common case, the logic is simple.
-                return anp.sum(g, axis=axis, keepdims=True)
-            else:
+            if shape[axis] == 1:
                 expanded = anp.reshape(g, shape[0 : axis + 1] + (repeats,) + shape[axis + 1 :])
                 return anp.sum(expanded, axis=axis + 1, keepdims=False)
+            else:  # For this common case, the logic is simple.
+                return anp.sum(g, axis=axis, keepdims=True)
 
     return vjp
 
