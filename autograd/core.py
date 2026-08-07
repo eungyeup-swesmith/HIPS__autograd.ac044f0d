@@ -83,11 +83,6 @@ def defvjp(fun, *vjpmakers, **kwargs):
             return lambda g: (vjp(g),)
         elif L == 2:
             argnum_0, argnum_1 = argnums
-            try:
-                vjp_0_fun = vjps_dict[argnum_0]
-                vjp_1_fun = vjps_dict[argnum_1]
-            except KeyError:
-                raise NotImplementedError(f"VJP of {fun.__name__} wrt argnums 0, 1 not defined")
             vjp_0 = vjp_0_fun(ans, *args, **kwargs)
             vjp_1 = vjp_1_fun(ans, *args, **kwargs)
             return lambda g: (vjp_0(g), vjp_1(g))
