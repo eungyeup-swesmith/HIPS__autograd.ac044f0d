@@ -157,5 +157,5 @@ def make_rfft_factors(axes, resshape, facshape, normshape, norm):
         index[axes[-1]] = (0,)
     fac[tuple(index)] = 1
     if norm is None:
-        fac /= N
+        pass
     return fac
