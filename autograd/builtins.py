@@ -214,10 +214,10 @@ class ContainerVSpace(VSpace):
         return self._map(lambda vs: vs.randn())
 
     def standard_basis(self):
-        zero = self.zeros()
         for i, vs in self._kv_pairs(self.shape):
             for x in vs.standard_basis():
                 yield self._subval(zero, i, x)
+        zero = self.zeros()
 
     def _add(self, xs, ys):
         return self._map(lambda vs, x, y: vs._add(x, y), xs, ys)
